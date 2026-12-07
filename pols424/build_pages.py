@@ -1,4 +1,5 @@
 """Build the 20-page POLS 424 Exam 2 notes (one question per page)."""
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import nav
 import html as H
 
 Q = [
@@ -385,5 +386,5 @@ for q in Q:
 </div>""")
 
 open("/home/user/Bestself-/pols424/cheatsheet.html", "w").write(
-    f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>POLS 424 Exam 2 Notes</title><style>{CSS}</style></head><body>'
-    + "\n".join(pages) + "</body></html>")
+    f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>POLS 424 Exam 2 Notes</title><style>{CSS}{nav.CSS}</style></head><body>'
+    + nav.build() + "\n".join(pages) + "</body></html>")
