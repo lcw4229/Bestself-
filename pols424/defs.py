@@ -1,0 +1,23 @@
+"""Formal definition of each question's central idea (shown above the plain-words version)."""
+D = {
+1: "Institutions are the humanly devised constraints (formal rules and informal norms) that structure political, economic, and social interaction by reducing uncertainty and setting transaction costs.",
+2: "The comparative method is a way of discovering empirical relationships among variables when there are too few cases for statistical analysis (\"many variables, small N\").",
+3: "A state is an organization that successfully claims a monopoly on the legitimate use of physical force within a given territory (Weber). In Europe, states were built as rulers extracted resources to make war (Tilly).",
+4: "A democracy is a regime in which government offices are filled through contested elections, with ex ante uncertainty, ex post irreversibility, and repeatability.",
+5: "Presidential, parliamentary, and semi-presidential systems differ in whether the government depends on the legislature's confidence. But constitutional powers vary so much within each type that the label predicts executive power poorly.",
+6: "Institutions, especially secure property rights for a broad cross-section of society and constraints on elites, are the fundamental cause of long-run differences in prosperity.",
+7: "Electoral rules shape the number of parties through mechanical effects (votes → seats) and strategic coordination by voters and elites, which limits viable competitors to about M+1 per district.",
+8: "Political parties are coalitions of interest groups and activists (intense policy demanders) who control nominations to select candidates who will advance their policy goals.",
+9: "Partisan sorting, the alignment of party identity with ideology and other social identities, increases social polarization (bias, anger, activism) independent of issue polarization.",
+10: "Autocratic elections provide information about citizens' preferences and support for the regime, allowing authoritarian governments to adjust policy in response.",
+11: "Legislatures are organized like firms, not markets: the committee system enforces legislative bargains by giving members property rights over policy jurisdictions.",
+12: "Authoritarian legislatures permit limited, regime-tolerated criticism by delegates, which gives the regime information and co-optation without threatening its rule.",
+13: "Presidentialism is less conducive to stable democracy than parliamentarism because of dual democratic legitimacy, rigid fixed terms, and winner-take-all politics.",
+14: "Administrative procedures are instruments elected politicians use to control bureaucratic agencies ex ante, reducing the bureaucratic drift that arises from principal–agent problems.",
+15: "Unilateral powers let presidents make policy without congressional approval, shifting the burden to Congress and the courts, which face high costs to reverse it.",
+16: "Dictators use nominally democratic institutions (legislatures, parties) to co-opt potential opposition through policy concessions and rents, which prolongs their survival.",
+17: "Authoritarian regimes may empower courts to make credible commitments to investors, control the bureaucracy, and gain legitimacy, but those courts can become arenas of opposition (judicialization of politics).",
+18: "Public policy is the equilibrium outcome of competition among pressure groups for political influence. Deadweight costs limit transfers and favor efficient policies.",
+19: "Selectorate theory: a leader's policy choices depend on the size of the winning coalition relative to the selectorate. Large coalitions produce public goods; small coalitions produce private goods.",
+20: "Democratic backsliding is the state-led debilitation or elimination of any of the political institutions that sustain an existing democracy.",
+}

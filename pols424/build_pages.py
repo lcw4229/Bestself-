@@ -1,5 +1,5 @@
 """Build the 20-page POLS 424 Exam 2 notes (one question per page)."""
-import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import nav, practice
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import nav, practice, defs
 import html as H
 
 Q = [
@@ -349,7 +349,7 @@ dict(n=20, t="When do regimes erode or break down?", r="Bermeo (2016), \"On Demo
 CSS = """
 @page { size: letter; margin: 0.45in 0.6in; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: "Liberation Sans", Arial, sans-serif; font-size: 11.4pt; line-height: 1.32; color: #111; }
+body { font-family: "Liberation Sans", Arial, sans-serif; font-size: 10.9pt; line-height: 1.28; color: #111; }
 .page { page-break-after: always; break-inside: avoid; }
 .page:last-child { page-break-after: auto; }
 .top { display: flex; justify-content: space-between; font-size: 9pt; color: #555; border-bottom: 1px solid #999; padding-bottom: 3px; margin-bottom: 8px; }
@@ -374,7 +374,7 @@ for q in Q:
 <div class="top"><span>POLS 424 · Exam 2</span><span>Question {q['n']} of 20</span></div>
 <h1>Q{q['n']}. {q['t']}</h1>
 <div class="read">Reading: {q['r']}</div>
-<div class="big">Big idea: {q['big']}</div>
+<div class="big"><div class="def"><b>Definition:</b> {defs.D[q['n']]}</div><div class="plain"><b>In plain words:</b> {q['big']}</div></div>
 <h2>Use this question when you see…</h2><ul>{use}</ul>
 <h2>How to answer</h2><ol>{how}</ol>
 <h2>Words to drop in</h2><table>{terms}</table>
@@ -383,5 +383,5 @@ for q in Q:
 </div>""")
 
 open("/home/user/Bestself-/pols424/cheatsheet.html", "w").write(
-    f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>POLS 424 Exam 2 Notes</title><style>{CSS}{nav.CSS}{practice.CSS}</style></head><body>'
+    f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>POLS 424 Exam 2 Notes</title><style>{CSS}{nav.CSS}{practice.CSS}.big .def{{font-weight:normal;font-size:11pt;margin-bottom:5px;padding-bottom:5px;border-bottom:1px solid #bbb;}} .big .plain{{font-weight:bold;}}</style></head><body>'
     + nav.build() + "\n".join(pages) + "</body></html>")
