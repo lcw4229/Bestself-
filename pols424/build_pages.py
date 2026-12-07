@@ -1,5 +1,5 @@
 """Build the 20-page POLS 424 Exam 2 notes (one question per page)."""
-import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import nav
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import nav, practice
 import html as H
 
 Q = [
@@ -62,19 +62,16 @@ dict(n=3, t="How do states emerge?", r="Tilly (1985/2017), \"War Making and Stat
 
 dict(n=4, t="What distinguishes democracies from autocracies?", r="Cheibub, Gandhi &amp; Vreeland (2010); CGG ch. 5",
  big="Whether a country counts as a democracy depends on how you define and measure it. A country's name tells you nothing.",
- use=["Asked to <b>classify a country</b> (ignore names like \"Democratic Republic\").",
-      "The same party always wins elections that look fair (Botswana): <b>DD codes it as a dictatorship</b>, since power never changed hands.",
+ use=["The same party always wins elections that look fair (Botswana): <b>DD codes it as a dictatorship</b>, since power never changed hands.",
       "Women get the vote → more <b>inclusion</b>. The opposition is allowed to run → more <b>contestation</b> (Dahl).",
       "Choosing a measure: yes/no → <b>DD</b>; a −10 to +10 scale → <b>Polity</b>; freedoms rated 1–7 → <b>Freedom House</b>.",
-      "Asked which of Aristotle's six regime types fits (rule by one, few, or many; for all or for themselves).",
-      "Asked whether a measure is valid, reliable, or replicable."],
+      "Asked which of Aristotle's six regime types fits (one, few, or many; for all or for themselves; for him, \"democracy\" was the bad form)."],
  how=["State which definition you're using (minimalist/procedural or substantive).",
       "Apply its rules. For DD: elected executive, elected legislature, more than one party, power has actually changed hands.",
       "If it's about measurement: wrong concept → <b>validity</b>; coders disagree → <b>reliability</b>; can't reproduce it → <b>replicability</b>.",
       "Warn against building outcomes (like equality) into the definition of democracy."],
  terms=[("Polyarchy","high contestation + high inclusion"),("DD (alternation)","an incumbent must lose and hand over power"),
-        ("Polity cutoffs","+6 and up = democracy; −5 to +5 = anocracy; −6 and below = autocracy"),("Freedom House","lower = freer (Free 1–2.5)"),
-        ("Aristotle","\"democracy\" was the bad form of rule by the many")],
+        ("Polity cutoffs","+6 and up = democracy; −5 to +5 = anocracy; −6 and below = autocracy")],
  ex=("A country holds regular multiparty elections, but the ruling party has won every one for 40 years. Democracy?",
      "Under <b>DD</b>, no: there's been no alternation, so we can't tell if the incumbents would give up power. Polity or Freedom House might still score it as fairly democratic, so the answer depends on the measure."),
  mix="Q5 covers differences <b>within</b> democracies (presidential vs. parliamentary). Q4 is democracy <b>vs.</b> dictatorship."),
@@ -381,10 +378,10 @@ for q in Q:
 <h2>Use this question when you see…</h2><ul>{use}</ul>
 <h2>How to answer</h2><ol>{how}</ol>
 <h2>Words to drop in</h2><table>{terms}</table>
-<h2>Example</h2><div class="ex"><p><b>Q:</b> {q['ex'][0]}</p><p><b>A:</b> {q['ex'][1]}</p></div>
+{practice.render(q['n'])}
 <div class="mix"><b>Don't mix up:</b> {q['mix']}</div>
 </div>""")
 
 open("/home/user/Bestself-/pols424/cheatsheet.html", "w").write(
-    f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>POLS 424 Exam 2 Notes</title><style>{CSS}{nav.CSS}</style></head><body>'
+    f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>POLS 424 Exam 2 Notes</title><style>{CSS}{nav.CSS}{practice.CSS}</style></head><body>'
     + nav.build() + "\n".join(pages) + "</body></html>")

@@ -35,6 +35,15 @@ GROUPS = [
  ]),
 ]
 
+
+HOWSHEASKS = [
+ ("\"Contractarian or predatory?\" / \"What changed: government, regime, state, or nation?\"", "3"),
+ ("\"Which DD condition is this?\" / \"Validity, reliability, or replicability?\" / \"Which of Aristotle's regimes?\"", "4"),
+ ("\"Method of Agreement or Difference?\" / \"What's wrong with this study?\"", "2"),
+ ("\"Presidential, parliamentary, or semi-presidential?\"", "5"),
+ ("\"Which measure should you use to test…?\"", "4"),
+]
+
 PAIRS = [
  ("1 vs 6", "Q1 = why rules matter in general. Q6 = evidence that institutions cause wealth (colonies, Korea)."),
  ("2 vs 4", "Q2 = how to compare and test. Q4 = how to define and measure democracy."),
@@ -70,17 +79,19 @@ KEYWORDS = sorted([
 CSS = """
 .nav h1 { font-size: 18pt; margin-bottom: 2px; }
 .nav .sub { font-style: italic; margin-bottom: 8px; color: #333; }
-.nav table.g { width: 100%; border-collapse: collapse; font-size: 9.6pt; line-height: 1.22; }
+.nav table.g { width: 100%; border-collapse: collapse; font-size: 9.1pt; line-height: 1.18; }
 .nav table.g td { border: 1px solid #bbb; padding: 1.5px 5px; vertical-align: middle; }
-.nav table.g td.qq { width: 0.55in; text-align: center; font-weight: bold; font-size: 12pt; color: #fff; background: #500000; }
+.nav table.g td.qq { width: 0.55in; text-align: center; font-weight: bold; font-size: 11pt; color: #fff; background: #500000; }
 .nav table.g td.ask { width: 30%; font-style: italic; }
 .nav table.g td:first-child { font-weight: normal; width: auto; }
 .nav tr.hd td { background: #ddd; font-weight: bold; text-transform: uppercase; font-size: 9.5pt; letter-spacing: .4px; border-color: #999; }
-.nav .steps { font-size: 10pt; line-height: 1.25; margin-bottom: 6px; }
+.nav .steps { font-size: 9.6pt; line-height: 1.2; margin-bottom: 4px; }
 .nav .steps li { margin-bottom: 1px; }
 .kw { column-count: 3; column-gap: 14px; font-size: 9.6pt; line-height: 1.28; }
 .kw div { display: flex; justify-content: space-between; border-bottom: 1px dotted #aaa; break-inside: avoid; }
 .kw b { color: #500000; }
+.nav .ask2 { font-size: 9.4pt; line-height: 1.25; margin-bottom: 3px; }
+.nav table.hs { margin-bottom: 7px; }
 .pairs td { font-size: 10pt; padding: 2px 6px; }
 .pairs td:first-child { width: 1.1in; font-weight: bold; }
 """
@@ -91,6 +102,7 @@ def build():
         rows += f'<tr class="hd"><td colspan="3">{g}</td></tr>'
         for sit, ask, q in items:
             rows += f'<tr><td>{sit}</td><td class="ask">{ask}</td><td class="qq">Q{q}</td></tr>'
+    hs = "".join(f'<tr><td>{a}</td><td class="qq">Q{q}</td></tr>' for a, q in HOWSHEASKS)
     p1 = f"""<div class="page nav">
 <div class="top"><span>POLS 424 · Exam 2</span><span>How to navigate</span></div>
 <h1>How to Find the Right Question</h1>
@@ -100,6 +112,8 @@ def build():
 <li><b>What's the puzzle?</b> Match it to a row below. Not sure? Look up a keyword on the back of this page.</li>
 <li><b>Flip to the page</b> and use its "How to answer" steps. The top-right corner of each page shows the question number.</li>
 </ol>
+<div class="ask2"><b>How she asks:</b> she lists short real-world examples and has you <b>classify each one</b> into a lecture concept ("Which…?", "X or Y?"). Each question page ends with practice items in that format. Her signature formats:</div>
+<table class="g hs">{hs}</table>
 <table class="g"><tr class="hd"><td>If the situation involves…</td><td class="ask">Ask yourself</td><td class="qq" style="font-size:9.5pt">Go to</td></tr>{rows}</table>
 </div>"""
     kws = "".join(f"<div><span>{k}</span><b>Q{q}</b></div>" for k, q in KEYWORDS)
